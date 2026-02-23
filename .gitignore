@@ -1,0 +1,15 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+.mtj.tmp/
+*.jar
+*.war
+*.ear
+*.log
+
+# IntelliJ
+.idea/
+*.iml
+
+# Log files
+logs/

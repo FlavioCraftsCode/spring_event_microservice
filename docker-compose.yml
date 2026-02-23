@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  mysql-events:
+    image: mysql:8.0
+    container_name: mysql-events
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: db_events
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - events-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - events-network
+
+networks:
+  events-network:
+    driver: bridge
